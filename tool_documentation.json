@@ -1,27 +1,23 @@
 {
   "people_lookup": {
-    "returns": "返回值: array\n返回值[]: object\n返回值[].id: string（可省略）；稳定 QQ 用户 ID\n返回值[].nickname: string（可省略）；账号昵称，仅显示不用来授权\n返回值[].card: string（可省略）；群名片，仅显示\n返回值[].groups（分支1）: object（可省略）；动态字段映射；具体键和值由所选远端 API、实体属性或扩展决定，须查对应接口文档，不猜字段\n返回值[].groups（分支1） 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值[].groups（分支2）: array（可省略）\n返回值[].groups（分支2）[]: 任意JSON\n返回值[].names: array（可省略）；历史称呼\n返回值[].names[]: string"
+    "returns": "返回值: array\n返回值[]: object\n返回值[].id: string；稳定 QQ 用户 ID\n返回值[].nickname: string（可省略）；账号昵称，仅显示不用来授权\n返回值[].aliases: array（可省略）；历史称呼列表\n返回值[].groups: object（可省略）；群号到群名片的映射"
   },
   "qq_send": {
-    "returns": "返回值（分支1）: object\n返回值（分支1）.message_id（分支1）: integer（可省略）\n返回值（分支1）.message_id（分支2）: string（可省略）\n返回值（分支1）.status: string（可省略）；幂等投递状态，取决于底层动作记录\n返回值（分支1）.result（分支1）: object（可省略）\n返回值（分支1）.result（分支1） 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值（分支1）.result（分支2）: array（可省略）\n返回值（分支1）.result（分支2）[]: 任意JSON\n返回值（分支1）.result（分支3）: string（可省略）\n返回值（分支1）.result（分支4）: integer（可省略）\n返回值（分支1）.result（分支5）: number（可省略）\n返回值（分支1）.result（分支6）: boolean（可省略）\n返回值（分支1）.result（分支7）: null（可省略）\n返回值（分支2）（分支1）: object\n返回值（分支2）（分支1） 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值（分支2）（分支2）: array\n返回值（分支2）（分支2）[]: 任意JSON\n返回值（分支2）（分支3）: string\n返回值（分支2）（分支4）: integer\n返回值（分支2）（分支5）: number\n返回值（分支2）（分支6）: boolean\n返回值（分支2）（分支7）: null"
-  },
-  "qq_read": {
-    "returns": "返回值（分支1）: object\n返回值（分支1） 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值（分支2）: array\n返回值（分支2）[]: 任意JSON\n返回值（分支3）: string\n返回值（分支4）: integer\n返回值（分支5）: number\n返回值（分支6）: boolean\n返回值（分支7）: null"
-  },
-  "qq_action": {
-    "returns": "返回值（分支1）: object\n返回值（分支1） 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值（分支2）: array\n返回值（分支2）[]: 任意JSON\n返回值（分支3）: string\n返回值（分支4）: integer\n返回值（分支5）: number\n返回值（分支6）: boolean\n返回值（分支7）: null"
-  },
-  "qq_recent": {
-    "returns": "返回值: array\n返回值[]: object\n返回值[].id: integer（可省略）；本地归档分页 ID\n返回值[].uid: string（可省略）；去重标识\n返回值[].at: number（可省略）；消息 Unix 秒\n返回值[].session_id: string；Private:号码 或 Group:号码\n返回值[].message_id: string；平台消息 ID\n返回值[].sender_id: string；说话人 QQ ID\n返回值[].sender_name: string；说话人显示名\n返回值[].sender_role: string（可省略）；群角色标识\n返回值[].text: string；框架预处理后的正文\n返回值[].mentions: array（可省略）；被提及的 QQ ID\n返回值[].mentions[]: string\n返回值[].parts: array（可省略）；已处理的消息内容块，字段按消息类型决定\n返回值[].parts[]: object；动态字段映射；具体键和值由所选远端 API、实体属性或扩展决定，须查对应接口文档，不猜字段\n返回值[].parts[] 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值[].reply_to（分支1）: string（可省略）\n返回值[].reply_to（分支2）: null（可省略）\n返回值[].is_owner: boolean（可省略）；是否匹配配置的主人 QQ 号\n返回值[].identity: object（可省略）；当前 QQ 账号与主人 ID 环境\n返回值[].identity 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。"
-  },
-  "qq_notices": {
-    "returns": "返回值: object\n返回值.items: array；本页归档通知\n返回值.items[]: object\n返回值.items[].id: integer；归档通知 ID\n返回值.items[].at: number；归档时间，Unix 秒\n返回值.items[].data: object；OneBot 通知/request 的实际数据，含处理申请所需 flag 时保留\n返回值.items[].data 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。\n返回值.next_before（分支1）: integer\n返回值.next_before（分支2）: null"
-  },
-  "qq_api": {
-    "returns": "返回值: object\n返回值.backend: string；NapCat 或 SnowLuma 协议端标识\n返回值.docs: string；对应协议端官方文档入口\n返回值.read_actions: array；内置只读动作\n返回值.read_actions[]: string\n返回值.examples: object；动作到参数示例的映射，仅为示例\n返回值.examples 的具体键由该操作和上游接口决定；未说明时查插件源码或接口文档。"
+    "returns": "单段发送返回 OneBot 结果对象（通常含 message_id）；多分段发送返回 {parts, results, skipped}。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号、group:群号；留空使用本轮来源。",
+      "text": "可选，要发送的文字正文。",
+      "reply_to": "可选，引用回复的消息 ID。",
+      "at": "可选，群聊要 @ 的 QQ 号数组，支持 \"all\"。",
+      "face_id": "可选，附带的 QQ 系统表情编号。",
+      "face_name": "可选，附带的 QQ 系统表情名称（自动解析为编号）。",
+      "group_id": "可选，向非好友群成员发起临时私聊时填写来源群号。",
+      "segments": "可选，OneBot 消息段数组（最多 30 段）。"
+    },
+    "notes": "支持自动分段、会话锁与幂等投递；发送结果未知时不自动重试。"
   },
   "qq_send_voice": {
-    "returns": "返回 {target,voice_id,result}。target 是实际 QQ 目标，voice_id 是实际使用的框架音色条目 ID；result 沿用 qq_send 的 OneBot 发送结果。",
+    "returns": "返回 {target, voice_id, result}。target 是实际 QQ 目标，voice_id 是实际使用的框架音色条目 ID；result 沿用 qq_send 的 OneBot 发送结果。",
     "parameters": {
       "text": "必填，要朗读并发送的正文，1–4000 字符。",
       "voice_id": "可选，由 speech_voices 查询的框架音色条目 ID；省略直接使用当前主音色。",
@@ -31,6 +27,64 @@
     "example": {
       "text": "晚上好，今天也辛苦了。",
       "target": "owner"
+    }
+  },
+  "qq_send_forward": {
+    "returns": "返回 OneBot 合并转发发送结果对象（通常含 message_id，SnowLuma 另含 res_id / forward_id）。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号、group:群号；留空使用本轮来源。",
+      "nodes": "必填，1–50 个节点；每项可提供已有消息 id，或自定义 text/segments（可选 user_id、nickname，默认机器人自身）。"
+    },
+    "notes": "自动路由至 send_group_forward_msg 或 send_private_forward_msg，并记录幂等投递。"
+  },
+  "qq_forward_get": {
+    "returns": "返回 {res_id, count, total_nodes, truncated, messages}；messages[] 含 sender_id、sender_name、time、text、可选 verified_components 与嵌套 nested。",
+    "parameters": {
+      "res_id": "必填，入站合并转发消息提供的资源 ID。",
+      "max_depth": "可选，最大嵌套展开深度，1–5，默认 3。",
+      "max_nodes": "可选，最大节点总数，1–100，默认 40。",
+      "max_chars": "可选，最大返回字符预算，500–30000，默认 12000。"
+    },
+    "notes": "循环引用自动阻断并标注；节点正文统一经过 QQ 组件语义化处理。"
+  },
+  "qq_face_lookup": {
+    "returns": "返回 {total, offset, limit, has_more, items}；items[] 含 id、name、category(normal/super/random/chain)、is_super、hidden。",
+    "parameters": {
+      "query": "可选，表情名称或编号关键词，留空列出目录。",
+      "category": "可选，all/normal/super/random/chain，默认 all。",
+      "offset": "可选，分页偏移，默认 0。",
+      "limit": "可选，每页条数 1–100，默认 30。"
+    }
+  },
+  "qq_read": {
+    "returns": "返回对应只读 OneBot 动作的 data（对象/数组/标量，随具体 action 与协议端版本变化）。get_msg、get_group_msg_history 与 get_friend_msg_history 统一返回已语义化的消息结构。",
+    "notes": "覆盖状态、好友、群资料/成员/精华/公告、历史消息、群/私聊文件、媒体/OCR 与群申请查询；已自动处理 NapCat/SnowLuma 参数差异并屏蔽凭据泄露类接口。"
+  },
+  "qq_action": {
+    "returns": "返回对应 OneBot 动作的 data。写操作写入 deliveries 审计记录，结果未知时不自动重放。",
+    "notes": "自动适配 NapCat/SnowLuma 参数（如 move_group_file 目录字段、set_msg_emoji_like 规范化）；拒绝禁用动作与危险系统动作；发普通消息请用 qq_send，发合并转发请用 qq_send_forward。"
+  },
+  "qq_recent": {
+    "returns": "返回值: array；每项含 id、uid、at、sent_at、session_id、message_id、sender_id、sender_name、sender_role、text、mentions、parts、reply_to、is_owner、verified_components、is_notice、recalled 等。",
+    "parameters": {
+      "target": "可选，owner、main、private:QQ号 或 group:群号。",
+      "limit": "可选，1–100，默认 30。",
+      "before": "可选，上一页最早条目的本地 id，用于向前翻页。"
+    }
+  },
+  "qq_notices": {
+    "returns": "返回 {items, next_before}；items[] 含 id、at、data（含 post_type、kind、session_id、user_id、group_id、description、details，申请另含审批用 flag）。",
+    "parameters": {
+      "before": "可选，上一页 next_before 游标。",
+      "limit": "可选，1–100，默认 30。",
+      "kind": "可选，按 notice、request 或具体事件标识筛选。"
+    }
+  },
+  "qq_api": {
+    "returns": "返回 {backend, docs, compatibility, categories, read_actions, disabled_actions, total, actions}，或传入 action 时返回 {backend, docs, compatibility, entry}，包含参数说明及协议端差异提示。",
+    "parameters": {
+      "category": "可选，all/status/account/friend/group/message/media/file/request，默认 all。",
+      "action": "可选，精准查询单个动作的参数与协议端限制。"
     }
   }
 }

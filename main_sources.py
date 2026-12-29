@@ -90,4 +90,8 @@ class MainSources:
         return {'message': record, 'source_label': 'QQ',
             'sender': {'id': record['sender_id'], 'name': record['sender_name'], 'nickname': nickname},
             'channel': {'id': session, 'name': channel_name},
-            'message_tail': conversation_tail(record)}
+            'message_tail': conversation_tail(
+                record,
+                expose_message_id=self.settings.expose_message_id,
+                spoof_protection=self.settings.component_spoof_protection,
+            )}
